@@ -1,6 +1,6 @@
 # The number of BPS ground states of the N = 2 SYK model for generic cubic couplings, to leading exponential order
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 The N = 2 supersymmetric Sachdev-Ye-Kitaev model (Fu, Gaiotto, Maldacena and Sachdev, 2016) has N complex fermions and a random cubic supercharge Q. It is a standard toy model for supersymmetric black holes near extremality. The logarithm of the number of its states of energy zero (BPS states) plays the part of the entropy of the extremal black hole.
 
@@ -12,6 +12,8 @@ So for almost all couplings the ground state entropy per fermion, with the tempe
 
 **Theorem 3.** For N = 1, 2, 3, 4, 6, 8, 10, 14 the exact generic number, charge by charge, has a proof without a computer. At N = 14 the supercharge used in the proof is the invariant 3-form of the Lie algebra G₂.
 
+
+**Version 1.1** corrects one sentence of the introduction, on the gap above the states of energy zero, and its citation. No theorem or proof changes.
 ## What was known, and what is new
 - The value ½ log 3 is not new. Fu, Gaiotto, Maldacena and Sachdev found it from the large N equations and the Witten index ([arXiv:1610.08917](https://arxiv.org/abs/1610.08917)). The lower bound is their index bound.
 - The exact generic numbers for all N ≤ 17 are not new. They were established by Lundqvist and Nicklasson ([arXiv:1803.03563](https://arxiv.org/abs/1803.03563)). Our programs confirm them.
