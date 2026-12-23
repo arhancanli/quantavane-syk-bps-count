@@ -55,7 +55,7 @@ def index(N):
     return [abs(sum((-1) ** j * math.comb(N, r + 3 * j) for j in range(N + 1) if r + 3 * j <= N)) for r in range(3)]
 
 def expected(N):
-    """the table (5.7) of Fu, Gaiotto, Maldacena, Sachdev; proved for N <= 17 by Lundqvist and Nicklasson"""
+    """the table (5.7) of Fu, Gaiotto, Maldacena, Sachdev; proved for N <= 17 by Lundqvist and Nicklasson, for all N not 1 modulo 4 by Hoshino"""
     h = [0] * (N + 1)
     if N % 2 == 0:
         h[N // 2] = 2 * 3 ** (N // 2 - 1)

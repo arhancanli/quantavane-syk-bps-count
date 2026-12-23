@@ -1,5 +1,5 @@
-Programs for "The number of BPS ground states of the N = 2 SYK model for generic cubic couplings, to leading exponential order"
-(Arhan Canli, Quantavane), version 1.0
+Programs for "Cubic supercharges from Lie algebras and the number of BPS ground states of the N = 2 SYK model: another proof of the leading order"
+(Arhan Canli, Quantavane), version 2.0
 https://github.com/arhancanli/quantavane-syk-bps-count
 
 Python 3.9 or newer with numpy (python3 -m pip install numpy). Program 2 needs a C++ compiler (C++17, g++ or clang++).

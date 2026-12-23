@@ -1,32 +1,40 @@
-# The number of BPS ground states of the N = 2 SYK model for generic cubic couplings, to leading exponential order
+# Cubic supercharges from Lie algebras and the number of BPS ground states of the N = 2 SYK model: another proof of the leading order
 
-**Arhan Canli** (Quantavane). Preprint, version 1.1, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 2.0, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
-The N = 2 supersymmetric Sachdev-Ye-Kitaev model (Fu, Gaiotto, Maldacena and Sachdev, 2016) has N complex fermions and a random cubic supercharge Q. It is a standard toy model for supersymmetric black holes near extremality. The logarithm of the number of its states of energy zero (BPS states) plays the part of the entropy of the extremal black hole.
+**Earlier work.** The main question of this paper is answered, in a stronger form, by Masahiro Hoshino, *Counting BPS states in the SUSY SYK model with a cubic supercharge*, [hexagon:2612.06618](https://hexagonmath.org/2612.06618v1), version 1 of 23 December 2026. He proves for generic cubic couplings:
+- If N is not 1 modulo 4, the number of zero-energy (BPS) states is exactly the lower bound from the Witten indices. According to his record page this theorem is formally verified in Lean 4.
+- If N is 1 modulo 4 and N ≥ 5, there are additional states. They are a fraction of all zero-energy states that tends to zero.
+- For every N the zero-energy states occur only at fermion numbers within 3/2 of N/2.
 
-**Theorem 1.** For every N ≥ 1 and almost all couplings the number of zero-energy states lies between 3^(N/2) and 3^(N/2) exp(0.102 √N + 0.37 N^(1/4) + 0.15).
+These results contain, in a sharper form, everything that is proved here for generic couplings. The metadata of his record page give 23 December 2026, 15:39 UTC, as the time of publication; version 1.0 of this paper was released on the same day at 16:20 UTC. So his paper was public first. We found this work on 23 December 2026, after version 1.1 was public.
 
-So for almost all couplings the ground state entropy per fermion, with the temperature sent to zero first and then N to infinity, is exactly ½ log 3.
+**Version 2.0** gives this credit. The title, the abstract, the introduction and the headings of the theorems are changed. The theorems and proofs of versions 1.0 and 1.1 are unchanged. The old title was "The number of BPS ground states of the N = 2 SYK model for generic cubic couplings, to leading exponential order".
 
-**Theorem 2.** For almost all couplings the zero-energy states occur only at fermion numbers within √(N/8) + O(N^(1/4)) of N/2.
+**Version 1.1** corrected one sentence of the introduction, on the gap above the states of energy zero, and its citation.
 
-**Theorem 3.** For N = 1, 2, 3, 4, 6, 8, 10, 14 the exact generic number, charge by charge, has a proof without a computer. At N = 14 the supercharge used in the proof is the invariant 3-form of the Lie algebra G₂.
+## What is in this paper
+The N = 2 supersymmetric Sachdev-Ye-Kitaev model (Fu, Gaiotto, Maldacena and Sachdev, 2016) has N complex fermions and a random cubic supercharge Q. The logarithm of the number of its states of energy zero plays the part of the entropy of an extremal black hole.
 
+**Another proof of weaker bounds for generic couplings (contained in Hoshino's results).**
+- Theorem 1: for every N ≥ 1 and almost all couplings the number of zero-energy states lies between 3^(N/2) and 3^(N/2) exp(0.102 √N + 0.37 N^(1/4) + 0.15). So the ground state entropy per fermion, with the temperature sent to zero first and then N to infinity, is ½ log 3.
+- Theorem 2: for almost all couplings the zero-energy states occur only at fermion numbers within √(N/8) + O(N^(1/4)) of N/2.
+- Theorem 3: the exact generic numbers for N = 1, 2, 3, 4, 6, 8, 10, 14. They were established by Lundqvist and Nicklasson ([arXiv:1803.03563](https://arxiv.org/abs/1803.03563)), who treat all N ≤ 17.
 
-**Version 1.1** corrects one sentence of the introduction, on the gap above the states of energy zero, and its citation. No theorem or proof changes.
-## What was known, and what is new
-- The value ½ log 3 is not new. Fu, Gaiotto, Maldacena and Sachdev found it from the large N equations and the Witten index ([arXiv:1610.08917](https://arxiv.org/abs/1610.08917)). The lower bound is their index bound.
-- The exact generic numbers for all N ≤ 17 are not new. They were established by Lundqvist and Nicklasson ([arXiv:1803.03563](https://arxiv.org/abs/1803.03563)). Our programs confirm them.
-- New, as far as we found, is the upper bound for almost all couplings and all N, and with it the proof of the rate; the window of charges in Theorem 2 for all N; and the proof without a computer for N = 8, 10 and 14 in Theorem 3. For N ≤ 4 these numbers are elementary, and for N = 6 Lundqvist and Nicklasson have a proof without a computer.
+**Exact counts for special supercharges (not in Hoshino's paper).**
+- Theorem 4: the supercharge from the structure constants of a reductive Lie algebra of dimension N and rank R has exactly 2^R 3^((N-R)/2) zero-energy states. For matrices this is the solution of Y. Chen ([arXiv:2511.00790](https://arxiv.org/abs/2511.00790)); the extension is short.
+- Theorem 9: the count for the supercharge tr XYZ of three rectangular matrices of fermions, from a theorem of Kostant on Lie algebra cohomology.
 
-## The idea
+The value ½ log 3 and the lower bound are due to Fu, Gaiotto, Maldacena and Sachdev ([arXiv:1610.08917](https://arxiv.org/abs/1610.08917)).
+
+## The idea of the proof
 The number of zero-energy states at a generic coupling is the smallest possible one. So a single coupling where the states can be counted gives an upper bound for almost all couplings. We take the structure constants of a reductive Lie algebra of dimension N and rank R as couplings. The Hamiltonian is then a constant minus a multiple of the Casimir operator, and there are exactly 2^R 3^((N-R)/2) zero-energy states. For matrices this is the solution of Y. Chen ([arXiv:2511.00790](https://arxiv.org/abs/2511.00790)). For every N there is such an algebra with R about √(N/2), for example so(m): one fermion on each edge of the complete graph with m points, and one term in Q for each triangle.
 
 The paper also has a second proof of the upper bound for the rate, with other tools. It uses the supercharge tr XYZ of three matrices of fermions, a theorem of Kostant on Lie algebra cohomology, and an inequality for a discrete logarithmic energy.
 
-## What is not proved
-- The exact generic number for all N. The bounds differ by a factor of up to exp(0.102 √N + ...).
-- The sharp window |k - N/2| ≤ 3/2 for the fermion number k, for all N. It is proved for N ≤ 17 (Lundqvist and Nicklasson).
+## What is not proved here
+- The exact generic number for all N. The bounds here differ by a factor of up to exp(0.102 √N + ...). Hoshino proves the exact number if N is not 1 modulo 4; for N = 1 modulo 4 and N ≥ 33 he leaves one number per N undetermined.
+- The sharp window |k - N/2| ≤ 3/2 for the fermion number k, for all N. It is proved by Hoshino.
 - A gap above the ground states, or anything else about states of positive energy.
 - The entropy with N to infinity first and the temperature to zero afterwards. Here the result gives only the lower bound ½ log 3.
 - Anything for supercharges of degree five or more, apart from the known index bound.
@@ -45,7 +53,7 @@ Details are in `programs/README.txt`. The proofs do not depend on the programs.
 | `ranks.py` | exact ranks modulo a prime, used by `lie_algebra_counts.py` and `tr_xyz_counts.py` |
 
 ## Status
-Not peer reviewed. The proofs have not been formalized in a proof assistant. Artificial intelligence was used for assistance. The author takes responsibility for the content.
+Not peer reviewed. The proofs in this paper have not been formalized in a proof assistant. Artificial intelligence was used for assistance. The author takes responsibility for the content.
 
 ## Licence
 Copyright (c) 2026 Arhan Canli (Quantavane). Text: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).

@@ -1,25 +1,42 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,url}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem*{thmA}{Theorem A}
 \theoremstyle{remark}\newtheorem*{remark}{Remark}
 \newcommand{\La}{\Lambda}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
 \newcommand{\g}{\mathfrak g}\newcommand{\n}{\mathfrak n}\newcommand{\lev}{\mathfrak l}\newcommand{\sm}{\mathfrak}
 \newcommand{\rk}{\operatorname{rank}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\sfa}{\operatorname{sf}}\newcommand{\ad}{\operatorname{ad}}
 \newcommand{\<}{\langle}\renewcommand{\>}{\rangle}\newcommand{\p}{\psi}\newcommand{\pd}{\psi^\dagger}
 \emergencystretch=1.5em
-\title{The number of BPS ground states of the $\mathcal N=2$ SYK model\\for generic cubic couplings, to leading exponential order}
+\title{Cubic supercharges from Lie algebras and the number of\\BPS ground states of the $\mathcal N=2$ SYK model:\\another proof of the leading order}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.1, 23 December 2026}
+\date{Preprint, version 2.0, 23 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The $\mathcal N=2$ supersymmetric Sachdev--Ye--Kitaev model has $N$ complex fermions and a supercharge that is a cubic polynomial in them with random coefficients. It is a standard toy model for supersymmetric black holes near extremality, and the logarithm of the number of its states of energy zero plays the part of the entropy of the extremal black hole. Fu, Gaiotto, Maldacena and Sachdev found in 2016, from the Witten index and from the large $N$ equations, that this entropy is $\frac12\log3$ per fermion. The index gives a rigorous lower bound for the number of states. We prove an upper bound: for almost all couplings the number of zero-energy states lies between $3^{N/2}$ and $3^{N/2}\exp(0.102\sqrt N+O(N^{1/4}))$. So for almost all couplings the ground state entropy per fermion, with the temperature sent to zero first and then $N$ to infinity, is exactly $\frac12\log3$. We also prove that for almost all couplings the zero-energy states occur only at fermion numbers within $\sqrt{N/8}+O(N^{1/4})$ of $N/2$. The proof compares the generic supercharge with one that is built from the structure constants of a Lie algebra, where the zero-energy states can be counted exactly. This extends a solution of Y.~Chen for matrices. For $N=2,4,6,8,10,14$ the comparison also gives the exact generic number, which was known, without a computer. A second proof of the upper bound $\frac12\log3$ for the entropy per fermion uses other tools and the supercharge $\tr XYZ$ of three matrices of fermions. The exact generic number for all $N$ remains open. The paper has not been peer reviewed.
+For generic cubic couplings M.~Hoshino (hexagon:2612.06618, 23 December 2026) has proved that the number of zero-energy (BPS) states of the $\mathcal N=2$ supersymmetric Sachdev--Ye--Kitaev model with $N$ complex fermions is equal to the lower bound from the Witten indices if $N\not\equiv1$ modulo $4$, and that for $N\equiv1$ modulo $4$ the additional states are a fraction that tends to zero. He also proved that for every $N$ these states occur only at fermion numbers within $\frac32$ of $\frac N2$. His results contain, in a sharper form, everything that is proved here for generic couplings. What this paper adds is another proof of weaker bounds, and the exact count for two families of special supercharges. The bounds: for almost all couplings the number of zero-energy states lies between $3^{N/2}$ and $3^{N/2}\exp(0.102\sqrt N+O(N^{1/4}))$, and their fermion numbers lie within $\sqrt{N/8}+O(N^{1/4})$ of $\frac N2$. So the ground state entropy per fermion, with the temperature sent to zero before $N\to\infty$, is $\frac12\log3$, the value found by Fu, Gaiotto, Maldacena and Sachdev in 2016. The proof compares the generic supercharge with one built from the structure constants of a reductive Lie algebra. For dimension $N$ and rank $\ell$ this supercharge has exactly $2^\ell3^{(N-\ell)/2}$ zero-energy states, which extends a solution of Y.~Chen for matrices. A second proof of the value $\frac12\log3$ uses the supercharge $\tr XYZ$ of three matrices of fermions, whose zero-energy states are counted with a theorem of Kostant. The paper has not been peer reviewed.
 \end{abstract}
 
-\section{The model, the question and the results}
-\subsection{The model}
+\section{Earlier work, the model and the results}
+\subsection{Earlier work}\label{earlier}
+The main question of this paper is answered, in a stronger form, by Masahiro Hoshino \cite{Ho}. In the notation of Section~\ref{themodel}, with $h^k$ the number of zero-energy states of fermion number $k$, his results for cubic supercharges are the following.
+\begin{thmA}[Hoshino {\cite[Theorems~1 to 4]{Ho}}] Let the couplings be generic, that is, let all ranks of the supercharge be as large as possible. This holds for almost all couplings.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(a)] If $N$ is even, then $h^{N/2}=2\cdot3^{N/2-1}$, $h^{N/2\pm1}=3^{N/2-1}$, and all other $h^k$ are zero. If $N\equiv3$ modulo $4$, then $h^{(N\pm1)/2}=3^{(N-1)/2}$, and all other $h^k$ are zero.
+\item[(b)] If $N\equiv1$ modulo $4$, then $h^{(N\pm1)/2}=3^{(N-1)/2}$, $h^{(N\pm3)/2}=b_N$, and all other $h^k$ are zero. Here $b_1=0$, and $b_N$ is odd for $N\ge5$.
+\item[(c)] $b_9=3$, and $b_N=1$ for $N=5,13,17,21,25,29$. For $N\to\infty$ we have $b_N/3^{(N-1)/2}=O(1/\log N)$.
+\end{enumerate}
+\end{thmA}
+In (c) the cases $N\le17$ are due to Lundqvist and Nicklasson \cite{LN}. So the exact number is known unless $N\equiv1$ modulo $4$ and $N\ge33$; for these $N$ Hoshino conjectures $b_N=1$ \cite[Conjecture~1]{Ho}. According to the record page of \cite{Ho}, part (a) is formally verified in Lean~4 and the other results are not, and the values for $N=21,25,29$ rely on rank calculations by a program.
+
+\emph{Dates.} The record page of \cite{Ho} has the date 23 December 2026, and its metadata give 15:39 UTC as the time of publication. Version~1.0 of the present paper was released on the same day at 16:20 UTC. So Hoshino's paper was public first. We found this work on 23 December 2026, after version 1.1 was public. Versions 1.0 and 1.1 do not mention it. They call the exact number for all $N$ an open problem and do not say that it is settled for $N\not\equiv1$ modulo $4$.
+
+\emph{Comparison.} Theorems~\ref{main}, \ref{charge}, \ref{exact} and \ref{weak} below are contained in Theorem~A. For $N\not\equiv1$ modulo $4$ this is clear, since (a) gives the exact numbers. Let $N\equiv1$ modulo $4$ and $N\ge5$. Then the number $R(N)$ of Theorem~\ref{main} is at least $3$, so the upper bound there is at least $\frac83\cdot3^{(N-1)/2}$ and the window of Theorem~\ref{charge} contains $|k-\frac N2|\le\frac32$. Hoshino has this last window for every $N$, and the number $2\cdot3^{(N-1)/2}+2b_N$, which is at most $\frac{20}9\cdot3^{(N-1)/2}$ by (c) and \cite[Corollary~3]{Ho}. In particular his results give $\log h=\frac N2\log3+O(1)$, where we have an error of order $\sqrt N$.
+
+\emph{What is different here.} First, the method. Hoshino joins two smaller systems through one new variable and proceeds by induction; one of his starting pairs, with $7$ and $11$ variables, is verified by a computer calculation. We compare the generic supercharge with a single one that is solved by the representation theory of a Lie algebra. This needs no computer for any $N$, but it gives less. Secondly, Theorems~\ref{lie} and \ref{xyz} count the zero-energy states exactly for two families of special supercharges. These are not in \cite{Ho}. They are not statements about generic couplings, and they rest on known work of Chen and Kostant.
+
+\subsection{The model}\label{themodel}
 Let $\p_1,\dots,\p_N$ be the creation operators of $N$ complex fermions, $\{\p_i,\p_j\}=0$ and $\{\p_i,\pd_j\}=\delta_{ij}$. They act on the Fock space $\La=\La(\C^N)$ of dimension $2^N$. For complex numbers $C_{ijk}$ let
 \begin{equation}\label{model}Q=\sum_{1\le i<j<k\le N}C_{ijk}\,\p_i\p_j\p_k,\qquad H=\{Q,Q^\dagger\}=QQ^\dagger+Q^\dagger Q .\end{equation}
 Then $Q^2=0$ and $H\ge0$. This is the $\mathcal N=2$ SYK model of Fu, Gaiotto, Maldacena and Sachdev \cite{FGMS} with a supercharge of degree three; there the $C_{ijk}$ are independent complex Gaussian random numbers. A constant factor in front of $Q$ does not matter for what follows. The operator $Q$ raises the fermion number $k$ by three and $H$ preserves it. We call $k$ the \emph{charge}. In the normalization where $Q$ has $R$-charge one, the $R$-charge is $(k-N/2)/3$.
@@ -29,64 +46,64 @@ States of energy zero are annihilated by $Q$ and $Q^\dagger$. They are the BPS s
 \subsection{Why the number matters}
 SYK models are models of quantum mechanics that can be solved for large $N$ and that share their low-energy dynamics, the Schwarzian theory, with black holes near extremality \cite{MS,SW}. With $\mathcal N=2$ supersymmetry this theory predicts a very large number of states with energy exactly zero, and a gap above them, except in two charge sectors if $N$ is odd \cite[Section~3]{SW}, \cite[Appendix~A]{HITZ}. For black holes in four-dimensional $\mathcal N=2$ supergravity the corresponding theory has $\mathcal N=4$ supersymmetry. It also has a large number of states of energy zero and a gap \cite{HITZ}. For supersymmetric black holes the corresponding states are the microstates of the extremal black hole, and their number is the exponential of its entropy. In the SYK model one can ask for the same number in a system with finitely many degrees of freedom, where it is a question of linear algebra. The present paper is about the model only. It proves nothing about black holes themselves.
 
-\subsection{What was known}\label{known}
+\subsection{Other work}\label{known}
 \emph{The value.} Multiplication by $C$ splits the Fock space into three strands according to $k$ modulo 3. The Witten index of each strand is a lower bound for its number of zero-energy states. Fu et al.\ computed it. The largest index has absolute value $\exp(N\log(2\cos\frac\pi6)+O(1))=3^{N/2+O(1)}$, and they note that $\log(2\cos\frac\pi6)=\frac12\log3$ is the ground state entropy per fermion of their large $N$ solution \cite[Section~V]{FGMS}. They conclude that most of the states that contribute to the large $N$ ground state entropy are true ground states. So the value $\frac12\log3$ is theirs. From exact diagonalization they also gave the following table for the number $D(N,k)$ of zero-energy states of charge $k$, for random couplings:
 \begin{equation}\label{table}
 \begin{aligned}
 &N\text{ even:}&&D(N,\tfrac N2)=2\cdot3^{N/2-1},\quad D(N,\tfrac N2\pm1)=3^{N/2-1};\\
 &N\text{ odd:}&&D(N,\tfrac{N\pm1}2)=3^{(N-1)/2},\quad\text{and }D(N,\tfrac{N\pm3}2)=1\text{ or }3\text{ if }N\equiv1\ (\mathrm{mod}\ 4),\ N\ge5,
 \end{aligned}\end{equation}
-and zero otherwise.
+and zero otherwise. By Theorem~A this table is correct for all $N$, except that in the last case the number is proved to be odd and is known only for $N\le29$.
 
-\emph{The same problem in algebra.} $Q$ is multiplication by the 3-form $C$ on an exterior algebra, so the numbers $h^k(C)$ for generic $C$ are equivalent to the Hilbert series of the quotient of the exterior algebra by a generic cubic form. Moreno-Soc\'ias and Snellman \cite{MSn} computed this series for $N\le16$ and made a conjecture for all $N$ that has the form of \eqref{table}; for $N\equiv1$ modulo $4$ it leaves two positive integers open. Lundqvist and Nicklasson \cite{LN} proved it for all $N\le17$, by a lower bound that contains the index and a parity argument, by calculations with a computer algebra system, and for $N=9$ by the classification of Vinberg and Elashvili \cite{VE}. In particular $D(9,3)=D(9,6)=3$, so that the number of states is $168$ at $N=9$, and $D(N,\frac{N\pm3}2)=1$ for $N=5,13,17$. Whether their lower bound is the true value for all $N\ne9$ is their Question~6.1. It is open as far as we know.
+\emph{The same problem in algebra.} $Q$ is multiplication by the 3-form $C$ on an exterior algebra, so the numbers $h^k(C)$ for generic $C$ are equivalent to the Hilbert series of the quotient of the exterior algebra by a generic cubic form. Moreno-Soc\'ias and Snellman \cite{MSn} computed this series for $N\le16$ and made a conjecture for all $N$ that has the form of \eqref{table}; for $N\equiv1$ modulo $4$ it leaves two positive integers undetermined. Lundqvist and Nicklasson \cite{LN} proved it for all $N\le17$, by a lower bound that contains the index and a parity argument, by calculations with a computer algebra system, and for $N=9$ by the classification of Vinberg and Elashvili \cite{VE}. In particular $D(9,3)=D(9,6)=3$, so that the number of states is $168$ at $N=9$, and $D(N,\frac{N\pm3}2)=1$ for $N=5,13,17$. Whether their lower bound is the true value for all $N\ne9$ is their Question~6.1. Hoshino's Theorem~A answers it with yes for $N\not\equiv1$ modulo $4$, where it proves the conjecture of \cite{MSn} for cubic forms, and for $N=21,25,29$.
 
 \emph{Special couplings bound generic ones.} For almost all couplings the numbers $h^k$ take their smallest possible values (Lemma~\ref{gen}). So one good coupling gives an upper bound for almost all couplings. This is used in the algebra papers and by Chang, Chen, Sia and Yang \cite{CCSY}, who point out that one coupling with ranks as large as possible, for a given $N$, proves the concentration of the charge in \eqref{table} for this $N$; their examples are numerical. Biggs, Lin and Maldacena \cite{BLM} take Wigner's $3j$ symbols as couplings, $N=2j+1$. They find by exact diagonalization that for $j=1,3,5,11$ all zero-energy states have the charges $\frac{N\pm1}2$. 
 \par\emph{Heuristic counts.} Kanazawa and Wettig \cite[Section~6]{KW} derive the index bound from the dimensions of the spaces $\La^k$. They show by a Kramers degeneracy that there are at least two more states if $N\equiv1$ modulo $4$ and $N\ge5$. This is the parity argument in another form. By exact diagonalization they find two more states for $N=5,13,17$ and six more for $N=9$. They and Berkooz et al.\ \cite[Section~5.3]{BBNR} count the zero-energy states in each charge under the assumption that the ranks are as large as possible. Both papers give heuristic reasons why this should hold for random couplings and say that they have no proof. The second paper is mainly about the double scaling limit, where the degree of the supercharge grows like $\sqrt N$.
 
 \emph{An exactly solvable case.} Chen \cite{Chen} solved the model with $Q=\tr\Psi^3$, where $\Psi$ is an $n\times n$ matrix of fermions, $N=n^2$. Its Hamiltonian is a constant minus a multiple of the quadratic Casimir operator of $SU(n)$, and there are $2^n3^{n(n-1)/2}$ zero-energy states. Tierz \cite{Ti} treats $\tr\Psi^q$ for odd $q$. Chen remarks that his model is a special case of \eqref{model} and that its zero-energy states are not concentrated in charge as in \eqref{table}; the consequence for generic couplings is not drawn there.
 
-We found no upper bound in the literature for the number of zero-energy states at generic couplings for all $N$. A recent paper \cite{CV} assumes the count as a conjecture and calls the Hilbert series ``not known in general''.
+\emph{The ranks for all $N$.} Chryssanthacopoulos and Vegh \cite[Conjecture~A.1]{CV} stated a formula for the ranks of generic supercharges as a conjecture. Hoshino obtains the cubic case from his results \cite[Section~I]{Ho}.
 
 \subsection{Results}
 For a complex reductive Lie algebra the rank is the dimension of a Cartan subalgebra, so the centre is counted. Let $R(N)$ be the least rank of a reductive Lie algebra of dimension $N$. Abelian algebras are allowed, so $R(N)\le N$. We show in Lemma~\ref{rankN} that $R(N)\le\sqrt{N/2}+2.53\,N^{1/4}+1$.
 
-\begin{theorem}[number of zero-energy states]\label{main} For every $N\ge1$ and almost all couplings $C$, with $R=R(N)$,
+\begin{theorem}[number of zero-energy states; contained in Hoshino's Theorem~A]\label{main} For every $N\ge1$ and almost all couplings $C$, with $R=R(N)$,
 \[3^{N/2}\ \le\ h(C)\ \le\ 2^R\,3^{(N-R)/2}\ \le\ 3^{N/2}\exp\bigl(0.102\sqrt N+0.37\,N^{1/4}+0.15\bigr).\]
 Hence for almost all couplings
 \[S_0=\lim_{N\to\infty}\frac1N\log\dim\ker H=\tfrac12\log3=0.5493\ldots\]
 \end{theorem}
 ``Almost all'' means: outside a set of measure zero, among complex and also among real couplings. For independent Gaussian couplings it means with probability one, and for all $N$ at the same time. The lower bound holds for \emph{all} couplings. The upper bound does not: $C=0$ has $2^N$ states of energy zero.
 
-\begin{theorem}[charges]\label{charge} For every $N\ge1$, every $k$ and almost all couplings, with $R=R(N)$,
+\begin{theorem}[charges; contained in Hoshino's Theorem~A]\label{charge} For every $N\ge1$, every $k$ and almost all couplings, with $R=R(N)$,
 \[h^k(C)\ \le\ \binom R{k-\frac{N-R}2}\,3^{(N-R)/2}.\]
 In particular there is no zero-energy state of charge $k$ unless $|k-\frac N2|\le\frac{R(N)}2\le\sqrt{N/8}+1.27\,N^{1/4}+\frac12$.
 \end{theorem}
-The window in \eqref{table} is $|k-\frac N2|\le\frac32$. This is much sharper, but it is proved only for $N\le17$. Theorem~\ref{charge} is weaker and holds for all $N$.
+The window in \eqref{table} is $|k-\frac N2|\le\frac32$. This is much sharper, and it is proved for all $N$ in \cite[Theorem~1 and Corollary~1]{Ho}.
 
-\begin{theorem}[exact numbers without a computer]\label{exact} For $N=2,4,6,8,10,14$ and almost all couplings there are exactly $4\cdot3^{N/2-1}$ zero-energy states: $2\cdot3^{N/2-1}$ of charge $\frac N2$ and $3^{N/2-1}$ of each of the charges $\frac N2\pm1$. For $N=1$ and $N=3$ there are exactly $2\cdot3^{(N-1)/2}$, half of them at each of the charges $\frac{N\pm1}2$.
+\begin{theorem}[some exact numbers; Lundqvist and Nicklasson \cite{LN}, Hoshino \cite{Ho}]\label{exact} For $N=2,4,6,8,10,14$ and almost all couplings there are exactly $4\cdot3^{N/2-1}$ zero-energy states: $2\cdot3^{N/2-1}$ of charge $\frac N2$ and $3^{N/2-1}$ of each of the charges $\frac N2\pm1$. For $N=1$ and $N=3$ there are exactly $2\cdot3^{(N-1)/2}$, half of them at each of the charges $\frac{N\pm1}2$.
 \end{theorem}
-These numbers are not new; they are contained in \cite{LN}. For $N\le4$ they are elementary, and for $N=6$ Lundqvist and Nicklasson have a proof without a computer, with another explicit 3-form \cite[Proposition~4.2]{LN}. New, as far as we know, is a proof that needs no computer for $N=8$, $10$ and $14$. For $N=8$ the supercharge is $\tr\Psi^3$ for traceless $3\times3$ matrices, a part of Chen's model \cite{Chen}. For $N=14$ it is the invariant 3-form of the exceptional Lie algebra $G_2$.
+These numbers are contained in \cite{LN}. For $N\le4$ they are elementary, and for $N=6$ Lundqvist and Nicklasson have a proof without a computer, with another explicit 3-form \cite[Proposition~4.2]{LN}. The proof given here does not use a computer. This is not special to it: Hoshino's Lemma~2, applied by hand to two copies of $\p_1\p_2\p_3$, gives a cubic form in $7$ variables with zero-energy states only at the charges $3$ and $4$, and the direct sums $8=7+1$, $10=7+3$ and $14=7+7$ then give the numbers for $N=8,10,14$ by the K\"unneth formula. In our proof, for $N=8$ the supercharge is $\tr\Psi^3$ for traceless $3\times3$ matrices, a part of Chen's model \cite{Chen}. For $N=14$ it is the invariant 3-form of the exceptional Lie algebra $G_2$.
 
 The upper bounds come from the following supercharges.
 \begin{theorem}[supercharges from Lie algebras]\label{lie} Let $\g$ be a reductive Lie algebra of dimension $N$ and rank $\ell$, let $p=(N-\ell)/2$ be the number of its positive roots, and let
 $C_\g(x,y,z)=\<[x,y],z\>$ with an invariant inner product on its compact real form. Then
 \[\sum_kh^k(C_\g)\,y^k=3^p\,y^p\,(1+y)^\ell,\qquad h(C_\g)=2^\ell\,3^p .\]
 \end{theorem}
-For $\g=\sm{gl}(n)$ this is Chen's solution of $\tr\Psi^3$. The extension to all reductive $\g$ is short. We do not claim much for it; the Casimir operator on $\La\g$ was studied by Kostant \cite{K65}, and Troost \cite{Tr} studies a different supercharge on the same Fock space. The point is what it says about generic couplings.
+For $\g=\sm{gl}(n)$ this is Chen's solution of $\tr\Psi^3$. The extension to all reductive $\g$ is short. We do not claim much for it; the Casimir operator on $\La\g$ was studied by Kostant \cite{K65}, and Troost \cite{Tr} studies a different supercharge on the same Fock space. We use it for the comparison with generic couplings.
 
 \medskip\noindent\textbf{Example.} Let $\g=\sm{so}(m)$. There is one fermion $\p_{ij}$ on each edge $i<j$ of the complete graph with $m$ vertices, and one term for each triangle:
 \[Q=\sum_{1\le i<j<k\le m}\p_{ij}\p_{jk}\p_{ik},\qquad N=\tfrac{m(m-1)}2 .\]
 This model has $2^{\lfloor m/2\rfloor}3^{(N-\lfloor m/2\rfloor)/2}$ zero-energy states. The rank $\lfloor m/2\rfloor$ is about $\sqrt{N/2}$. This is the origin of the constant $0.102$ in Theorem~\ref{main}: $\log(2/\sqrt3)/\sqrt2=0.1017\ldots$
 
-\subsection{Order of the limits, and what is not proved}\label{limits}
+\subsection{Order of the limits, and what is not proved here}\label{limits}
 $S_0$ in Theorem~\ref{main} is defined with \emph{the temperature going to zero first, at fixed $N$, and then $N$ to infinity}: for a system with $H\ge0$ and $\ker H\neq0$ the entropy tends to $\log\dim\ker H$ as $T\to0$. The entropy in the large $N$ solution of \cite{FGMS} is defined with the other order. For that order our result gives one inequality only. For every inverse temperature $\beta$ the entropy satisfies $\log\tr e^{-\beta H}+\beta\<H\>\ge\log\dim\ker H\ge\frac N2\log3$, so the zero-temperature entropy per fermion with $N\to\infty$ first is at least $\frac12\log3$ whenever the limits exist. An upper bound would need control of the states of small positive energy. We have none.
 
 The following is \emph{not} proved here:
 \begin{itemize}\setlength{\itemsep}{1pt}
-\item the exact number of zero-energy states for all $N$; Theorem~\ref{main} leaves a factor of up to $\exp(0.102\sqrt N+\cdots)$ between the bounds;
-\item the window $|k-\frac N2|\le\frac32$ for all $N$;
+\item the exact number of zero-energy states for all $N$; Theorem~\ref{main} leaves a factor of up to $\exp(0.102\sqrt N+\cdots)$ between the bounds. For $N\not\equiv1$ modulo $4$ the exact number is proved by Hoshino, and for $N\equiv1$ modulo $4$ he proves it up to the number $b_N$ of Theorem~A;
+\item the window $|k-\frac N2|\le\frac32$ for all $N$, which is proved by Hoshino;
 \item a gap between the energy zero and the other energies, or any other statement on states of positive energy;
-\item anything for supercharges of degree $q\ge5$. The index argument gives the lower bound $\log(2\cos\frac\pi{2q})$ per fermion for every odd $q$, and this is also the large $N$ value of \cite{FGMS}. Whether it is the exact rate for generic couplings is open for $q\ge5$, as far as we know.
+\item anything for supercharges of degree $q\ge5$. The index argument gives the lower bound $\log(2\cos\frac\pi{2q})$ per fermion for every odd $q$, and this is also the large $N$ value of \cite{FGMS}. We prove no upper bound for $q\ge5$.
 \end{itemize}
 
 \section{Two general facts}
@@ -142,7 +159,7 @@ Vectors of weight $2\rho$ in $\La\g$ are highest weight vectors, because $2\rho+
 \begin{remark} The list in Theorem~\ref{exact} is complete for this method. For all other $N$ we have $R(N)\ge3$ if $N$ is odd and $R(N)\ge4$ if $N$ is even, because $N-R(N)$ is even. Then the upper bound is at least $\frac43$ times the index bound.\end{remark}
 
 \section{A second proof of the value $\frac12\log3$}\label{second}
-This section proves the upper bound for the rate again, with other supercharges and other tools. It uses Lemmas~\ref{gen} and \ref{index}, but not Theorem~\ref{lie}. The error term is worse.
+This section proves the upper bound for the rate, which is contained in Theorem~A, once more, with other supercharges and other tools. It uses Lemmas~\ref{gen} and \ref{index}, but not Theorem~\ref{lie}. The error term is worse.
 
 Let $X$, $Y$, $Z$ be matrices of independent fermions of sizes $a\times b$, $b\times c$, $c\times a$, and
 \[C^{(a,b,c)}=\tr XYZ=\sum_{i,j,k}X_{ij}Y_{jk}Z_{ki},\qquad N=ab+bc+ca .\]
@@ -178,7 +195,7 @@ by Lemma~\ref{energy}.\end{proof}
 \[q_j=\frac{\sqrt3}{2\pi}\Bigl(3+\frac4{3j}\Bigr)e^{1/(36j)},\qquad q_1<1.2286,\quad q_2<1.0252,\quad q_j<1\ \text{for}\ j\ge3 .\]
 For $j=0$ the ratio is $2^{1/3}<1.26$. The product over $j<a$ is at most $27^{a(a-1)/2}\cdot1.26\cdot1.2286\cdot1.0252<1.6\cdot3^{3a(a-1)/2}$.\end{proof}
 
-\begin{theorem}\label{weak} For every $N\ge1$ and almost all couplings, $h(C)\le2.2\cdot3^{N/2}\exp(1.72\sqrt N)$.\end{theorem}
+\begin{theorem}[contained in Hoshino's Theorem~A]\label{weak} For every $N\ge1$ and almost all couplings, $h(C)\le2.2\cdot3^{N/2}\exp(1.72\sqrt N)$.\end{theorem}
 \begin{proof} First let $N=3a^2$ and $C_0=\tr XYZ$ with $a=b=c$. There are $(3a)!/(a!)^3\le27^a$ triples $(I,J,K)$. By Theorem~\ref{xyz} and Lemmas~\ref{vdm} and \ref{super}
 \[h(C_0)\le27^a\cdot1.6\,\bigl(\tfrac\pi2\bigr)^a\,3^{3a(a-1)/2}=1.6\cdot3^{N/2}\bigl(\tfrac\pi2\,3^{3/2}\bigr)^a\le1.6\cdot3^{N/2}\cdot8.163^a .\]
 For general $N$ let $a=\lfloor\sqrt{N/3}\rfloor$ and $r=N-3a^2\le6a+2$. Use this $C_0$ for $3a^2$ of the fermions. The other $r$ fermions do not occur in the supercharge, and each of them doubles the number of zero-energy states. We have $2^r=3^{r/2}(\frac43)^{r/2}\le3^{r/2}(\frac43)^{3a+1}$. So by Lemma~\ref{gen}
@@ -186,7 +203,7 @@ For general $N$ let $a=\lfloor\sqrt{N/3}\rfloor$ and $r=N-3a^2\le6a+2$. Use this
 For $N\le2$ we have $a=0$, and the bound holds since $2^N\le\frac43\,3^{N/2}$.\end{proof}
 
 \section{Small numbers of fermions}\label{small}
-The table compares the bounds with the exact generic number for $N\le17$, which is due to Lundqvist and Nicklasson \cite{LN}. The upper bound is $2^R3^{(N-R)/2}$ from Theorem~\ref{main}.
+The table compares the bounds with the exact generic number for $N\le17$, which is due to Lundqvist and Nicklasson \cite{LN}. For $N>17$ see Theorem~A. The upper bound is $2^R3^{(N-R)/2}$ from Theorem~\ref{main}.
 
 \begin{center}\small\setlength{\tabcolsep}{3.1pt}
 \begin{tabular}{l|rrrrrrrrrrrrrrrrr}
@@ -207,7 +224,10 @@ The programs are in the folder \texttt{programs} of the repository
 They compute (1) the numbers of zero-energy states from the definition for random couplings on all triples, $N\le10$, and for sparse random couplings, $N\le17$; (2) the numbers of Theorem~\ref{lie} for eight Lie algebras, among them $G_2$, and the identity of Lemma~\ref{ham} for $\sm{so}(4)$ and $\sm{so}(5)$; (3) the numbers of Theorem~\ref{xyz} for eight sizes; (4) the numerical constants. Each program contains controls, that is, wrong statements that it has to reject. The proofs do not depend on the programs, apart from the elementary numerical inequalities between constants that are stated in the text.
 
 \section*{Statement on the use of artificial intelligence, and status}
-Artificial intelligence was used for assistance. The author takes responsibility for the content. The paper has not been peer reviewed. The proofs have not been formalized in a proof assistant.
+Artificial intelligence was used for assistance. The author takes responsibility for the content. The paper has not been peer reviewed. The proofs in this paper have not been formalized in a proof assistant.
+
+\section*{Versions}
+Versions 1.0 and 1.1 (23 December 2026) had the title ``The number of BPS ground states of the $\mathcal N=2$ SYK model for generic cubic couplings, to leading exponential order''. Version~1.1 corrected one sentence of the introduction and its citation. Version~2.0 gives credit to Hoshino \cite{Ho}, whose results contain our bounds for generic couplings; the title, the abstract, the introduction and the headings of the theorems are changed. The theorems and proofs of the two earlier versions are unchanged.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
 \bibitem{BBNR} M.~Berkooz, N.~Brukner, V.~Narovlansky, A.~Raz, The double scaled limit of super-symmetric SYK models, JHEP 12 (2020) 110, arXiv:2003.04405.
@@ -219,6 +239,7 @@ Artificial intelligence was used for assistance. The author takes responsibility
 \bibitem{FGMS} W.~Fu, D.~Gaiotto, J.~Maldacena, S.~Sachdev, Supersymmetric Sachdev--Ye--Kitaev models, Phys.\ Rev.\ D 95 (2017) 026009, arXiv:1610.08917.
 \bibitem{HITZ} M.~Heydeman, L.~V.~Iliesiu, G.~J.~Turiaci, W.~Zhao, The statistical mechanics of near-BPS black holes, J.\ Phys.\ A 55 (2022) 014004, arXiv:2011.01953.
 \bibitem{KW} T.~Kanazawa, T.~Wettig, Complete random matrix classification of SYK models with $\mathcal N=0$, $1$ and $2$ supersymmetry, JHEP 09 (2017) 050, arXiv:1706.03044.
+\bibitem{Ho} M.~Hoshino, Counting BPS states in the SUSY SYK model with a cubic supercharge, preprint hexagon:2612.06618, version~1, 23 December 2026, \url{https://hexagonmath.org/2612.06618v1}.
 \bibitem{K61} B.~Kostant, Lie algebra cohomology and the generalized Borel--Weil theorem, Ann.\ of Math.\ 74 (1961) 329--387.
 \bibitem{K65} B.~Kostant, Eigenvalues of a Laplacian and commutative Lie subalgebras, Topology 3 (1965), suppl.\ 2, 147--159.
 \bibitem{LN} S.~Lundqvist, L.~Nicklasson, On generic principal ideals in the exterior algebra, J.\ Pure Appl.\ Algebra 223 (2019) 2615--2634, arXiv:1803.03563.
