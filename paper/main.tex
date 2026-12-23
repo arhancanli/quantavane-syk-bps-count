@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\La}{\Lambda}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\g}{\mathfrak g}\newcommand{\n}{\mathfrak n}\newcommand{\lev}{\mathfrak l}\newcommand{\sm}{\mathfrak}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\sfa}{\operatorname{sf}}\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\<}{\langle}\renewcommand{\>}{\rangle}\newcommand{\p}{\psi}\newcommand{\pd}{\psi^\dagger}
+\emergencystretch=1.5em
+\title{The number of BPS ground states of the $\mathcal N=2$ SYK model\\for generic cubic couplings, to leading exponential order}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The $\mathcal N=2$ supersymmetric Sachdev--Ye--Kitaev model has $N$ complex fermions and a supercharge that is a cubic polynomial in them with random coefficients. It is a standard toy model for supersymmetric black holes near extremality, and the logarithm of the number of its states of energy zero plays the part of the entropy of the extremal black hole. Fu, Gaiotto, Maldacena and Sachdev found in 2016, from the Witten index and from the large $N$ equations, that this entropy is $\frac12\log3$ per fermion. The index gives a rigorous lower bound for the number of states. We prove an upper bound: for almost all couplings the number of zero-energy states lies between $3^{N/2}$ and $3^{N/2}\exp(0.102\sqrt N+O(N^{1/4}))$. So the ground state entropy per fermion, with the temperature sent to zero first and then $N$ to infinity, is exactly $\frac12\log3$. We also prove that for almost all couplings the zero-energy states occur only at fermion numbers within $\sqrt{N/8}+O(N^{1/4})$ of $N/2$. The proof compares the generic supercharge with one that is built from the structure constants of a Lie algebra, where the zero-energy states can be counted exactly. This extends a solution of Y.~Chen for matrices. For $N=2,4,6,8,10,14$ the comparison gives the exact generic number without a computer. A second, independent proof of the value $\frac12\log3$ uses the supercharge $\tr XYZ$ of three matrices of fermions. The exact generic number for all $N$ remains open. The paper has not been peer reviewed.
+\end{abstract}
+
+\section{The model, the question and the results}
+\subsection{The model}
+Let $\p_1,\dots,\p_N$ be the creation operators of $N$ complex fermions, $\{\p_i,\p_j\}=0$ and $\{\p_i,\pd_j\}=\delta_{ij}$. They act on the Fock space $\La=\La(\C^N)$ of dimension $2^N$. For complex numbers $C_{ijk}$ let
+\begin{equation}\label{model}Q=\sum_{1\le i<j<k\le N}C_{ijk}\,\p_i\p_j\p_k,\qquad H=\{Q,Q^\dagger\}=QQ^\dagger+Q^\dagger Q .\end{equation}
+Then $Q^2=0$ and $H\ge0$. This is the $\mathcal N=2$ SYK model of Fu, Gaiotto, Maldacena and Sachdev \cite{FGMS} with a supercharge of degree three; there the $C_{ijk}$ are independent complex Gaussian random numbers. A constant factor in front of $Q$ does not matter for what follows. The operator $Q$ raises the fermion number $k$ by three and $H$ preserves it. We call $k$ the \emph{charge}. In the normalization where $Q$ has $R$-charge one, the $R$-charge is $(k-N/2)/3$.
+
+States of energy zero are annihilated by $Q$ and $Q^\dagger$. They are the BPS states of the model. Let $h^k(C)$ be their number in charge $k$, that is $\dim\ker H$ on $\La^k$, and $h(C)=\sum_kh^k(C)$.
+
+\subsection{Why the number matters}
+SYK models are models of quantum mechanics that can be solved for large $N$ and that share their low-energy dynamics, the Schwarzian theory, with black holes near extremality \cite{MS,SW}. With $\mathcal N=2$ supersymmetry this theory predicts a very large number of states with energy exactly zero, separated by a gap from the other states \cite{SW,HITZ}. For supersymmetric black holes the corresponding states are the microstates of the extremal black hole, and their number is the exponential of its entropy. In the SYK model one can ask for the same number in a system with finitely many degrees of freedom, where it is a question of linear algebra. The present paper is about the model only. It proves nothing about black holes themselves.
+
+\subsection{What was known}\label{known}
+\emph{The value.} Multiplication by $C$ splits the Fock space into three strands according to $k$ modulo 3. The Witten index of each strand is a lower bound for its number of zero-energy states. Fu et al.\ computed it. The largest index has absolute value $\exp(N\log(2\cos\frac\pi6)+O(1))=3^{N/2+O(1)}$, and they note that $\log(2\cos\frac\pi6)=\frac12\log3$ is the ground state entropy per fermion of their large $N$ solution \cite[Section~5]{FGMS}. They conclude that most of the states that contribute to the large $N$ ground state entropy are true ground states. So the value $\frac12\log3$ is theirs. From exact diagonalization they also gave the following table for the number $D(N,k)$ of zero-energy states of charge $k$, for random couplings:
+\begin{equation}\label{table}
+\begin{aligned}
+&N\text{ even:}&&D(N,\tfrac N2)=2\cdot3^{N/2-1},\quad D(N,\tfrac N2\pm1)=3^{N/2-1};\\
+&N\text{ odd:}&&D(N,\tfrac{N\pm1}2)=3^{(N-1)/2},\quad\text{and }D(N,\tfrac{N\pm3}2)=1\text{ or }3\text{ if }N\equiv1\ (\mathrm{mod}\ 4),\ N\ge5,
+\end{aligned}\end{equation}
+and zero otherwise.
+
+\emph{The same problem in algebra.} $Q$ is multiplication by the 3-form $C$ on an exterior algebra, so the numbers $h^k(C)$ for generic $C$ are equivalent to the Hilbert series of the quotient of the exterior algebra by a generic cubic form. Moreno-Soc\'ias and Snellman \cite{MSn} computed this series for $N\le16$ and made a conjecture for all $N$ that agrees with \eqref{table}. Lundqvist and Nicklasson \cite{LN} proved it for all $N\le17$, by a lower bound that contains the index and a parity argument, by calculations with a computer algebra system, and for $N=9$ by the classification of Vinberg and Elashvili \cite{VE}. In particular $D(9,3)=D(9,6)=3$, so that the number of states is $168$ at $N=9$, and $D(N,\frac{N\pm3}2)=1$ for $N=5,13,17$. Whether their lower bound is the true value for all $N\ne9$ is their Question~6.1. It is open as far as we know.
+
+\emph{Special couplings bound generic ones.} For almost all couplings the numbers $h^k$ take their smallest possible values (Lemma~\ref{gen}). So one good coupling gives an upper bound for almost all couplings. This is used in the algebra papers and by Chang, Chen, Sia and Yang \cite{CCSY}, who point out that one coupling with ranks as large as possible, for a given $N$, proves the concentration of the charge in \eqref{table} for this $N$; their examples are numerical. Biggs, Lin and Maldacena \cite{BLM} take Wigner's $3j$ symbols as couplings, $N=2j+1$. They find by exact diagonalization that for $j=1,3,5,11$ all zero-energy states have the charges $\frac{N\pm1}2$. Kanazawa and Wettig \cite{KW} and Berkooz et al.\ \cite{BBNR} count the zero-energy states under the assumption that the ranks are as large as possible, see \cite[Section~1]{CCSY}; the second paper is about the double scaling limit, where the degree of the supercharge grows like $\sqrt N$.
+
+\emph{An exactly solvable case.} Chen \cite{Chen} solved the model with $Q=\tr\Psi^3$, where $\Psi$ is an $n\times n$ matrix of fermions, $N=n^2$. Its Hamiltonian is a constant minus a multiple of the quadratic Casimir operator of $SU(n)$, and there are $2^n3^{n(n-1)/2}$ zero-energy states. Tierz \cite{Ti} treats $\tr\Psi^q$ for odd $q$. Chen remarks that his model is a special case of \eqref{model} and that its zero-energy states are not concentrated in charge as in \eqref{table}; the consequence for generic couplings is not drawn there.
+
+We found no upper bound in the literature for the number of zero-energy states at generic couplings for all $N$. A recent paper \cite{CV} assumes the count as a conjecture and calls the Hilbert series ``not known in general''.
+
+\subsection{Results}
+For a complex reductive Lie algebra the rank is the dimension of a Cartan subalgebra, so the centre is counted. Let $R(N)$ be the least rank of a reductive Lie algebra of dimension $N$. Abelian algebras are allowed, so $R(N)\le N$. We show in Lemma~\ref{rankN} that $R(N)\le\sqrt{N/2}+2.53\,N^{1/4}+1$.
+
+\begin{theorem}[number of zero-energy states]\label{main} For every $N\ge1$ and almost all couplings $C$, with $R=R(N)$,
+\[3^{N/2}\ \le\ h(C)\ \le\ 2^R\,3^{(N-R)/2}\ \le\ 3^{N/2}\exp\bigl(0.102\sqrt N+0.37\,N^{1/4}+0.15\bigr).\]
+Hence for almost all couplings
+\[S_0=\lim_{N\to\infty}\frac1N\log\dim\ker H=\tfrac12\log3=0.5493\ldots\]
+\end{theorem}
+``Almost all'' means: outside a set of measure zero, among complex and also among real couplings. For independent Gaussian couplings it means with probability one, and for all $N$ at the same time. The lower bound holds for \emph{all} couplings. The upper bound does not: $C=0$ has $2^N$ states of energy zero.
+
+\begin{theorem}[charges]\label{charge} For every $N\ge1$, every $k$ and almost all couplings, with $R=R(N)$,
+\[h^k(C)\ \le\ \binom R{k-\frac{N-R}2}\,3^{(N-R)/2}.\]
+In particular there is no zero-energy state of charge $k$ unless $|k-\frac N2|\le\frac{R(N)}2\le\sqrt{N/8}+1.27\,N^{1/4}+\frac12$.
+\end{theorem}
+The window in \eqref{table} is $|k-\frac N2|\le\frac32$. This is much sharper, but it is proved only for $N\le17$. Theorem~\ref{charge} is weaker and holds for all $N$.
+
+\begin{theorem}[exact numbers without a computer]\label{exact} For $N=2,4,6,8,10,14$ and almost all couplings there are exactly $4\cdot3^{N/2-1}$ zero-energy states: $2\cdot3^{N/2-1}$ of charge $\frac N2$ and $3^{N/2-1}$ of each of the charges $\frac N2\pm1$. For $N=1$ and $N=3$ there are exactly $2\cdot3^{(N-1)/2}$, half of them at each of the charges $\frac{N\pm1}2$.
+\end{theorem}
+These numbers are not new; they are contained in \cite{LN}. New, as far as we know, is a proof that needs no computer, with an explicit supercharge for each of these $N$. For $N=14$ it is the invariant 3-form of the exceptional Lie algebra $G_2$.
+
+The upper bounds come from the following supercharges.
+\begin{theorem}[supercharges from Lie algebras]\label{lie} Let $\g$ be a reductive Lie algebra of dimension $N$ and rank $\ell$, let $p=(N-\ell)/2$ be the number of its positive roots, and let
+$C_\g(x,y,z)=\<[x,y],z\>$ with an invariant inner product on its compact real form. Then
+\[\sum_kh^k(C_\g)\,y^k=3^p\,y^p\,(1+y)^\ell,\qquad h(C_\g)=2^\ell\,3^p .\]
+\end{theorem}
+For $\g=\sm{gl}(n)$ this is Chen's solution of $\tr\Psi^3$. The extension to all reductive $\g$ is short. We do not claim much for it; the Casimir operator on $\La\g$ was studied by Kostant \cite{K65}, and Troost \cite{Tr} studies a different supercharge on the same Fock space. The point is what it says about generic couplings.
+
+\medskip\noindent\textbf{Example.} Let $\g=\sm{so}(m)$. There is one fermion $\p_{ij}$ on each edge $i<j$ of the complete graph with $m$ vertices, and one term for each triangle:
+\[Q=\sum_{1\le i<j<k\le m}\p_{ij}\p_{jk}\p_{ik},\qquad N=\tfrac{m(m-1)}2 .\]
+This model has $2^{\lfloor m/2\rfloor}3^{(N-\lfloor m/2\rfloor)/2}$ zero-energy states. The rank $\lfloor m/2\rfloor$ is about $\sqrt{N/2}$. This is the origin of the constant $0.102$ in Theorem~\ref{main}: $\log(2/\sqrt3)/\sqrt2=0.1017\ldots$
+
+\subsection{Order of the limits, and what is not proved}\label{limits}
+$S_0$ in Theorem~\ref{main} is defined with \emph{the temperature going to zero first, at fixed $N$, and then $N$ to infinity}: for a system with $H\ge0$ and $\ker H\neq0$ the entropy tends to $\log\dim\ker H$ as $T\to0$. The entropy in the large $N$ solution of \cite{FGMS} is defined with the other order. For that order our result gives one inequality only. For every inverse temperature $\beta$ the entropy satisfies $\log\tr e^{-\beta H}+\beta\<H\>\ge\log\dim\ker H\ge\frac N2\log3$, so the zero-temperature entropy per fermion with $N\to\infty$ first is at least $\frac12\log3$ whenever the limits exist. An upper bound would need control of the states of small positive energy. We have none.
+
+The following is \emph{not} proved here:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item the exact number of zero-energy states for all $N$; Theorem~\ref{main} leaves a factor of up to $\exp(0.102\sqrt N+\cdots)$ between the bounds;
+\item the window $|k-\frac N2|\le\frac32$ for all $N$;
+\item a gap between the energy zero and the other energies, or any other statement on states of positive energy;
+\item anything for supercharges of degree $q\ge5$. The index argument gives the lower bound $\log(2\cos\frac\pi{2q})$ per fermion for every odd $q$, and this is also the large $N$ value of \cite{FGMS}. Whether it is the exact rate for generic couplings is open for $q\ge5$, as far as we know.
+\end{itemize}
+
+\section{Two general facts}
+$Q$ is multiplication by $C=\sum C_{ijk}\p_i\p_j\p_k$, regarded as a 3-form. By Hodge theory on a finite dimensional space, $\ker H$ in charge $k$ is isomorphic to the cohomology of $Q$ in degree $k$. Hence
+\begin{equation}\label{ranks}h^k(C)=\binom Nk-\rk\bigl(C:\La^k\to\La^{k+3}\bigr)-\rk\bigl(C:\La^{k-3}\to\La^k\bigr).\end{equation}
+
+\begin{lemma}[generic couplings]\label{gen} Let $h^k_N=\min_Ch^k(C)$. There is a nonzero polynomial $F_N$ in the couplings, with integer coefficients, such that $h^k(C)=h^k_N$ for all $k$ whenever $F_N(C)\ne0$. The zero set of $F_N$ has measure zero in the space of complex couplings, and also in the space of real couplings. So for almost all couplings $C$, every single coupling $C_0$ and every $k$
+\[h^k(C)=h^k_N\le h^k(C_0).\]
+\end{lemma}
+\begin{proof} Let $r_k$ be the largest rank of $C:\La^k\to\La^{k+3}$ over all $C$. The entries of its matrix are $0$ or $\pm C_{ijl}$. Its minors of size $r_k$ are polynomials with integer coefficients, and at least one of them is not the zero polynomial. Let $F_N$ be the product of one such minor for each $k$. If $F_N(C)\ne0$, all ranks in \eqref{ranks} are as large as possible, so every $h^k(C)$ is as small as possible. A nonzero polynomial does not vanish identically on $\R^M$, and its zeros form a set of measure zero in $\C^M$ and in $\R^M$.\end{proof}
+This is well known; see \cite[Appendix~A]{LN} and \cite[Section~1]{CCSY}. We write $h_N=\sum_kh^k_N$. A countable union of sets of measure zero has measure zero. So the statements for almost all couplings hold for all $N$ at the same time.
+
+\begin{lemma}[index bound, \cite{FGMS}]\label{index} For every $C$ we have $h(C)\ge3^{N/2}$. More precisely, $h(C)\ge4\cdot3^{N/2-1}$ if $N$ is even, and $h(C)\ge2\cdot3^{(N-1)/2}$ if $N$ is odd.\end{lemma}
+\begin{proof} For $r=0,1,2$ let $I_r=\sum_j(-1)^j\binom N{r+3j}$. The spaces $\La^k$ with $k\equiv r$ modulo 3 form a complex, and by \eqref{ranks} $I_r=\sum_j(-1)^jh^{r+3j}(C)$. So $h(C)\ge|I_0|+|I_1|+|I_2|$. For every $w$ with $w^3=-1$ we have $(1+w)^N=\sum_rw^rI_r$. The three solutions are $e^{\pm i\pi/3}$ and $-1$, and $1+e^{i\pi/3}=\sqrt3\,e^{i\pi/6}$. The first one gives $h(C)\ge\sum_r|I_r|\ge3^{N/2}$. Solving the three equations gives $I_r=2\cdot3^{N/2-1}\cos\frac{\pi(N-2r)}6$. If $N$ is even, the numbers $N-2r$ are $0,2,4$ modulo $6$ in some order and the absolute values of the cosine are $1,\frac12,\frac12$. If $N$ is odd, they are $1,3,5$ modulo $6$ and the absolute values are $\frac{\sqrt3}2,0,\frac{\sqrt3}2$.\end{proof}
+
+\section{Supercharges from Lie algebras: proof of Theorem~\ref{lie}}
+Choose an invariant inner product on the compact real form of $\g$ and an orthonormal basis $e_1,\dots,e_N$. Then $[e_a,e_b]=\sum_cf_{abc}e_c$ with real numbers $f_{abc}$ that are antisymmetric in all three indices. We identify $\g$ with its dual. Let $\p_a$ be multiplication by $e_a$ on $\La=\La\g$. Repeated indices are summed. Then
+\[Q=\tfrac16f_{abc}\,\p_a\p_b\p_c,\qquad Q^\dagger=-\tfrac16f_{abc}\,\pd_a\pd_b\pd_c .\]
+Put $F=f_{abc}f_{abc}$, $G_{ab}=f_{acd}f_{bcd}$, and
+\[n_G=G_{ab}\,\p_a\pd_b,\qquad K=f_{abe}f_{cde}\,\p_c\p_d\pd_a\pd_b .\]
+Let $T_a=f_{abc}\p_c\pd_b$. This is the action of $e_a$ on $\La\g$ that extends the adjoint representation. The Casimir operator is $\mathcal C=-T_aT_a$.
+
+\begin{lemma}\label{ham} $H=\{Q,Q^\dagger\}=\frac F6-\frac12\,\mathcal C$.\end{lemma}
+\begin{proof} \emph{The left side.} We bring $Q^\dagger Q=-\frac1{36}f_{abc}f_{def}\,\pd_a\pd_b\pd_c\p_d\p_e\p_f$ into the order with all $\p$ on the left. Every term below has the prefactor $-\frac1{36}$.
+The term without a contraction is $-QQ^\dagger$.
+There are 6 terms with three contractions. They are equal, and the one with $c=d$, $b=e$, $a=f$ gives $f_{abc}f_{cba}=-F$. Together they give $\frac F6$.
+There are $9\cdot2$ terms with two contractions. They are equal; the one with $c=d$, $b=e$ contains $-\p_f\pd_a$ and $f_{abc}f_{cbf}=-G_{af}$, so it gives $n_G$. Together they give $-\frac12n_G$.
+There are 9 terms with one contraction. They are equal; the one with $c=d$ gives $f_{abc}f_{cef}\,\p_e\p_f\pd_a\pd_b=K$. Together they give $-\frac14K$. Hence
+\[\{Q,Q^\dagger\}=\tfrac F6-\tfrac12n_G-\tfrac14K .\]
+\emph{The right side.} We have $T_aT_a=f_{abc}f_{ade}\,\p_c\pd_b\p_e\pd_d=-n_G-f_{abc}f_{ade}\,\p_c\p_e\pd_b\pd_d$. So $\mathcal C=n_G+X$ with $X=f_{abc}f_{ade}\,\p_c\p_e\pd_b\pd_d$. The product $\pd_b\pd_d$ is antisymmetric, hence $X=\frac12(f_{abc}f_{ade}-f_{adc}f_{abe})\,\p_c\p_e\pd_b\pd_d$. The Jacobi identity in the form $[\ad e_b,\ad e_d]=f_{bda}\ad e_a$ says that the difference in parentheses is $f_{bda}f_{cea}$. So $X=\frac12K$ and $\mathcal C=n_G+\frac12K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lie}]
+Decompose $\La\g$ into irreducible representations $V_\lambda$ of $\g$. On $V_\lambda$ the Casimir operator is
+$\<\lambda,\lambda+2\rho\>=|\lambda+\rho|^2-|\rho|^2$, where $\rho$ is half the sum of the positive roots.
+
+The weights of $\La\g$ are the sums of distinct roots. Such a sum has the form $2\rho-\beta$, where $\beta$ is a sum of positive roots: start with $2\rho$, the sum of all positive roots, subtract the positive roots that do not occur, and subtract $\alpha$ for each negative root $-\alpha$ that occurs. Suppose that $V_\lambda$ occurs in $\La\g$, and write $\lambda=2\rho-\beta$. Then
+\[|3\rho|^2-|\lambda+\rho|^2=3\<\beta,\rho\>+\<\beta,\lambda+\rho\>,\]
+and this is positive unless $\beta=0$, because $\rho$ and $\lambda$ are dominant and $\<\alpha,\rho\>>0$ for every positive root $\alpha$. So the Casimir operator has its largest value exactly on the sum of all copies of $V_{2\rho}$. This value is $\<2\rho,4\rho\>=8|\rho|^2$. By the formula of Freudenthal and de Vries \cite{FdV}, applied to each simple factor, $|\rho|^2=\frac F{24}$. (On a simple factor of dimension $d$ on which the Casimir operator of the adjoint representation is $c$, the formula is $|\rho|^2=\frac{cd}{24}$, and $F=\sum_aG_{aa}$ is the sum of these $cd$.) So the largest value is $\frac F3$, and by Lemma~\ref{ham} the energy is zero exactly on the copies of $V_{2\rho}$.
+
+Vectors of weight $2\rho$ in $\La\g$ are highest weight vectors, because $2\rho+\alpha$ is not a weight for any positive root $\alpha$. They must contain all positive root vectors, no negative root vectors, and an arbitrary element of the exterior algebra of the Cartan subalgebra. So there are $\binom\ell j$ copies of $V_{2\rho}$ in degree $p+j$. By Weyl's dimension formula
+\[\dim V_{2\rho}=\prod_{\alpha>0}\frac{\<3\rho,\alpha\>}{\<\rho,\alpha\>}=3^p .\qedhere\]
+\end{proof}
+
+\section{Proof of Theorems~\ref{main}, \ref{charge} and \ref{exact}}
+\begin{lemma}\label{rankN} $R(N)\le\sqrt{N/2}+2.53\,N^{1/4}+1$ for all $N\ge1$.\end{lemma}
+\begin{proof} Let $m$ be the largest integer with $\frac{m(m-1)}2\le N$, and $r=N-\frac{m(m-1)}2$. Then $r\le m-1$. Let $m'\ge1$ be the largest integer with $\frac{m'(m'-1)}2\le r$ and $r'=r-\frac{m'(m'-1)}2\le m'-1$. The algebra $\sm{so}(m)\oplus\sm{so}(m')\oplus\C^{r'}$ has dimension $N$ and rank at most $\frac m2+\frac{m'}2+m'-1$. From $(m-1)^2\le m(m-1)\le2N$ we get $m\le1+\sqrt{2N}$, and in the same way $m'\le1+\sqrt{2(m-1)}\le1+2^{3/4}N^{1/4}$. So the rank is at most $\sqrt{N/2}+\frac32\,2^{3/4}N^{1/4}+1$.\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{charge}] The lower bound is Lemma~\ref{index}. Let $\g$ be a reductive Lie algebra of dimension $N$ and rank $R=R(N)$, and $C_0=C_\g$. Lemma~\ref{gen} and Theorem~\ref{lie} with $p=\frac{N-R}2$ give $h^k_N\le3^p\binom R{k-p}$. This is Theorem~\ref{charge}: the binomial coefficient is zero unless $p\le k\le p+R$, that is $|k-\frac N2|\le\frac R2$, and Lemma~\ref{rankN} bounds $R$. The sum over $k$ is $h_N\le2^R3^{(N-R)/2}=3^{N/2}(2/\sqrt3)^R$. Now $\log(2/\sqrt3)=0.14384\ldots$, and with Lemma~\ref{rankN} the logarithm of the last factor is at most $0.10172\sqrt N+0.364\,N^{1/4}+0.144$. Dividing the logarithms by $N$ gives the limit.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exact}] The reductive Lie algebras of rank two are $\C^2$, $A_1\oplus\C$, $A_1\oplus A_1$, $A_2$, $B_2$ and $G_2$. Their dimensions are $2,4,6,8,10,14$. For them $h(C_\g)=4\cdot3^{(N-2)/2}$, and this is the lower bound of Lemma~\ref{index} for even $N$. The algebras $\C$ and $A_1$ of rank one have dimensions $1$ and $3$ and $h(C_\g)=2\cdot3^{(N-1)/2}$, the lower bound for odd $N$. So $\sum_kh^k_N\ge\sum_kh^k(C_\g)$, while $h^k_N\le h^k(C_\g)$ for each $k$. Hence $h^k_N=h^k(C_\g)$ for all $k$. The charges follow from $(1+y)^2=1+2y+y^2$ and $(1+y)^1$.\end{proof}
+
+\begin{remark} The list in Theorem~\ref{exact} is complete for this method. For all other $N$ we have $R(N)\ge3$ if $N$ is odd and $R(N)\ge4$ if $N$ is even, because $N-R(N)$ is even. Then the upper bound is at least $\frac43$ times the index bound.\end{remark}
+
+\section{A second proof of the value $\frac12\log3$}\label{second}
+This section proves the upper bound for the rate again, with other supercharges and other tools. It uses Lemmas~\ref{gen} and \ref{index}, but not Theorem~\ref{lie}. The error term is worse.
+
+Let $X$, $Y$, $Z$ be matrices of independent fermions of sizes $a\times b$, $b\times c$, $c\times a$, and
+\[C^{(a,b,c)}=\tr XYZ=\sum_{i,j,k}X_{ij}Y_{jk}Z_{ki},\qquad N=ab+bc+ca .\]
+For a finite set $S$ of integers let $D(S)=\prod_{x<y;\,x,y\in S}(y-x)$, and let $\sfa(n)=0!\,1!\cdots(n-1)!$.
+
+\begin{theorem}\label{xyz} Let $I,J,K$ run over the ordered partitions of $\{1,\dots,a+b+c\}$ into sets of sizes $a,b,c$. Then
+\[h(C^{(a,b,c)})=\sum_{(I,J,K)}\frac{D(I)\,D(J)\,D(K)}{\sfa(a)\sfa(b)\sfa(c)} .\]
+The states that belong to $(I,J,K)$ have the charge
+$\#\{(x,y)\in I\times J:x<y\}+\#\{(y,z)\in J\times K:y<z\}+\#\{(z,x)\in K\times I:z<x\}$.\end{theorem}
+\begin{proof} Let $\n$ be the Lie algebra of block upper triangular matrices of size $a+b+c$ with zero diagonal blocks of sizes $a,b,c$. It has the blocks $x$, $y$, $w$ in the positions $(1,2)$, $(2,3)$, $(1,3)$, and the only nonzero bracket is $[x,y]=xy$ in the block $w$. Its cohomology is that of the exterior algebra in the coordinates $X_{ij},Y_{jk},W_{ik}$ with the differential
+\[d=-\sum_{i,k}\Bigl(\sum_jX_{ij}Y_{jk}\Bigr)\frac{\partial}{\partial W_{ik}} .\]
+The operators ``multiply by $X_{ij}$'', ``multiply by $Y_{jk}$'' and $\partial/\partial W_{ik}$ anticommute with each other and have square zero. Let $\omega$ be the product of all $W_{ik}$. The monomials in these operators, applied to $\omega$, give a basis of the exterior algebra in $X,Y,W$. So the substitution $Z_{ki}\mapsto\partial/\partial W_{ik}$ and $1\mapsto\omega$ defines an isomorphism from the exterior algebra in $X,Y,Z$ onto the one in $X,Y,W$. It carries multiplication by $-\tr XYZ$ to $d$. Hence $h(C^{(a,b,c)})=\dim H^*(\n,\C)$, and the charge is $\deg_X+\deg_Y+ac-\deg_W$.
+
+The algebra $\n$ is the nilradical of a parabolic subalgebra of $\sm{gl}(a+b+c)$ with the Levi subalgebra $\lev=\sm{gl}(a)\oplus\sm{gl}(b)\oplus\sm{gl}(c)$. By Kostant's theorem \cite[Theorem~5.14]{K61}, $H^*(\n,\C)$ is the direct sum of the irreducible $\lev$-modules with the highest weights $w\rho-\rho$, each taken once. Here $w$ runs over the permutations for which $w\rho$ is dominant for $\lev$, and the module of $w$ is generated by the product of the coordinates that belong to the positive roots $\alpha$ with $\<w\rho,\alpha\><0$. We may take $\rho=(n,n-1,\dots,1)$ with $n=a+b+c$. Then $w$ is given by the sets $I,J,K$ of the entries of $w\rho$ in the three blocks, where they stand in decreasing order. By Weyl's formula the dimension of the module is $\prod\<w\rho,\alpha\>/\<\rho,\alpha\>$ over the positive roots $\alpha$ of $\lev$, and this is the summand in the theorem. The root of the matrix position $(s,t)$, $s<t$, satisfies $\<w\rho,\alpha\><0$ if and only if the entry of $w\rho$ at $s$ is smaller than the entry at $t$. So $\deg_X=\#\{x<y\}$, $\deg_Y=\#\{y<z\}$, $\deg_W=\#\{x<z\}$ on the generator. The three degrees are constant on the module, because $\lev$ preserves them. Finally $ac-\deg_W=\#\{z<x\}$.\end{proof}
+
+For $a=b=c=1$ this gives the $3!=6$ zero-energy states of $Q=\p_1\p_2\p_3$. Next we bound the largest term.
+
+\begin{lemma}\label{energy} Let $s$ be a real function on $\Z$ with finite support and $\sum_xs_x=0$. Then
+\[L(s):=\sum_{x\ne y}s_xs_y\log|x-y|\le\log\frac\pi2\,\sum_xs_x^2 .\]\end{lemma}
+\begin{proof} For $m\ge1$ we have $\log m=\int_0^\infty(e^{-t}-e^{-mt})\frac{dt}t$. Put $r=e^{-t}$ and $|s|^2=\sum s_x^2$. Since $\sum s_x=0$, we have $\sum_{x\ne y}s_xs_y=-|s|^2$ and
+\[L(s)=\int_0^\infty\bigl[(1-r)|s|^2-A_t\bigr]\frac{dt}t,\qquad A_t=\sum_{x,y}s_xs_yr^{|x-y|}=\int_{-\pi}^{\pi}\frac{1-r^2}{1-2r\cos\theta+r^2}\,\Bigl|\sum_xs_xe^{ix\theta}\Bigr|^2\frac{d\theta}{2\pi} .\]
+The kernel is smallest at $\theta=\pi$, so $A_t\ge\frac{1-r}{1+r}|s|^2$. Therefore
+\[L(s)\le|s|^2\int_0^\infty\frac{r(1-r)}{1+r}\,\frac{dt}t=|s|^2\sum_{j\ge1}\int_0^\infty\bigl(e^{-(2j-1)t}-2e^{-2jt}+e^{-(2j+1)t}\bigr)\frac{dt}t .\]
+The integrands $r^{2j-1}(1-r)^2$ are not negative, so the sum and the integral may be exchanged. The integral with the index $j$ is $\log\frac{(2j)^2}{(2j-1)(2j+1)}$, and the sum of these logarithms is $\log\frac\pi2$ by Wallis' product.\end{proof}
+
+\begin{lemma}\label{vdm} If $I,J,K$ is a partition of $\{1,\dots,3a\}$ into sets of size $a$, then $D(I)D(J)D(K)\le(\frac\pi2)^a\,\sfa(3a)^{1/3}$.\end{lemma}
+\begin{proof} Let $v_1,v_2,v_3$ be the indicator functions of the three sets on $\{1,\dots,3a\}$ and $s_j=v_j-\frac13$. Then $\sum_xs_j(x)=0$, $s_1+s_2+s_3=0$ and $\sum_j|s_j|^2=3(\frac49a+\frac19\cdot2a)=2a$. Let $B(u,v)=\sum_{x\ne y}u_xv_y\log|x-y|$, and let $\mathbf1$ be the function that is $1$ on $\{1,\dots,3a\}$. Then $B(\mathbf1,\mathbf1)=2\log\sfa(3a)$, and
+\begin{align*}2\log\bigl(D(I)D(J)D(K)\bigr)&=\sum_jB(v_j,v_j)=\tfrac13B(\mathbf1,\mathbf1)+\tfrac23B(\mathbf1,s_1+s_2+s_3)+\sum_jL(s_j)\\&\le\tfrac23\log\sfa(3a)+2a\log\tfrac\pi2\end{align*}
+by Lemma~\ref{energy}.\end{proof}
+
+\begin{lemma}\label{super} $\sfa(3a)^{1/3}\le1.6\cdot3^{3a(a-1)/2}\,\sfa(a)^3$ for all $a\ge1$.\end{lemma}
+\begin{proof} Let $g(a)=\sfa(3a)^{1/3}/\sfa(a)^3$, so $g(0)=1$. With $t_j=(3j)!/(j!)^3$ we have $g(j+1)/g(j)=t_j\,(3j+1)^{2/3}(3j+2)^{1/3}\le t_j\,(3j+\frac43)$. For $j\ge1$ Stirling's formula with Robbins' bounds \cite{Ro} gives $t_j\le27^j\,\frac{\sqrt3}{2\pi j}\,e^{1/(36j)}$. So $g(j+1)/g(j)\le27^jq_j$ with
+\[q_j=\frac{\sqrt3}{2\pi}\Bigl(3+\frac4{3j}\Bigr)e^{1/(36j)},\qquad q_1<1.2286,\quad q_2<1.0252,\quad q_j<1\ \text{for}\ j\ge3 .\]
+For $j=0$ the ratio is $2^{1/3}<1.26$. The product over $j<a$ is at most $27^{a(a-1)/2}\cdot1.26\cdot1.2286\cdot1.0252<1.6\cdot3^{3a(a-1)/2}$.\end{proof}
+
+\begin{theorem}\label{weak} For every $N\ge1$ and almost all couplings, $h(C)\le2.2\cdot3^{N/2}\exp(1.72\sqrt N)$.\end{theorem}
+\begin{proof} First let $N=3a^2$ and $C_0=\tr XYZ$ with $a=b=c$. There are $(3a)!/(a!)^3\le27^a$ triples $(I,J,K)$. By Theorem~\ref{xyz} and Lemmas~\ref{vdm} and \ref{super}
+\[h(C_0)\le27^a\cdot1.6\,\bigl(\tfrac\pi2\bigr)^a\,3^{3a(a-1)/2}=1.6\cdot3^{N/2}\bigl(\tfrac\pi2\,3^{3/2}\bigr)^a\le1.6\cdot3^{N/2}\cdot8.163^a .\]
+For general $N$ let $a=\lfloor\sqrt{N/3}\rfloor$ and $r=N-3a^2\le6a+2$. Use this $C_0$ for $3a^2$ of the fermions. The other $r$ fermions do not occur in the supercharge, and each of them doubles the number of zero-energy states. We have $2^r=3^{r/2}(\frac43)^{r/2}\le3^{r/2}(\frac43)^{3a+1}$. So by Lemma~\ref{gen}
+\[h_N\le1.6\cdot\tfrac43\cdot3^{N/2}\bigl(8.163\cdot\tfrac{64}{27}\bigr)^a\le2.2\cdot3^{N/2}\cdot19.35^{\sqrt{N/3}}\le2.2\cdot3^{N/2}\exp(1.72\sqrt N) .\]
+For $N\le2$ we have $a=0$, and the bound holds since $2^N\le\frac43\,3^{N/2}$.\end{proof}
+
+\section{Small numbers of fermions}\label{small}
+The table compares the bounds with the exact generic number for $N\le17$, which is due to Lundqvist and Nicklasson \cite{LN}. The upper bound is $2^R3^{(N-R)/2}$ from Theorem~\ref{main}.
+
+\begin{center}\small\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{l|rrrrrrrrrrrrrrrrr}
+$N$&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17\\\hline
+$R(N)$&1&2&1&2&3&2&3&2&3&2&3&4&3&2&3&4&3\\
+index bound&2&4&6&12&18&36&54&108&162&324&486&972&1458&2916&4374&8748&13122\\
+exact number&2&4&6&12&20&36&54&108&168&324&486&972&1460&2916&4374&8748&13124\\
+upper bound&2&4&6&12&24&36&72&108&216&324&648&1296&1944&2916&5832&11664&17496
+\end{tabular}\end{center}
+
+Our programs confirm the exact numbers for $N\le17$. The direction of the inequalities matters here. The programs take one explicit coupling with integer coefficients and compute the ranks in \eqref{ranks} modulo a prime. A rank modulo a prime is at most the rank over the rational numbers, and this is at most the generic rank. So the result is a rigorous \emph{upper} bound for the number of zero-energy states at almost all couplings. It is equal to the lower bound: the index for $N\not\equiv1$ modulo $4$ and for $N=1$, the parity argument of \cite[Section~3]{LN} for $N=5,13,17$, and \cite[Proposition~4.4]{LN} for $N=9$.
+
+The numbers $R(N)$ use the classification of the simple Lie algebras. The best algebras are not always orthogonal. For $N=52$ the exceptional algebra $F_4$ has rank $4$, and for $N=248$ the algebra $E_8$ has rank $8$.
+
+\section*{Programs}
+The programs are in the folder \texttt{programs} of the repository
+\begin{center}\url{https://github.com/arhancanli/quantavane-syk-bps-count}\end{center}
+They compute (1) the numbers of zero-energy states from the definition for random couplings on all triples, $N\le10$, and for sparse random couplings, $N\le17$; (2) the numbers of Theorem~\ref{lie} for eight Lie algebras, among them $G_2$, and the identity of Lemma~\ref{ham} for $\sm{so}(4)$ and $\sm{so}(5)$; (3) the numbers of Theorem~\ref{xyz} for eight sizes; (4) the numerical constants. Each program contains controls, that is, wrong statements that it has to reject. The proofs do not depend on the programs, apart from the elementary numerical inequalities between constants that are stated in the text.
+
+\section*{Statement on the use of artificial intelligence, and status}
+Artificial intelligence was used for assistance. The author takes responsibility for the content. The paper has not been peer reviewed. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{BBNR} M.~Berkooz, N.~Brukner, V.~Narovlansky, A.~Raz, The double scaled limit of super-symmetric SYK models, JHEP 12 (2020) 110, arXiv:2003.04405.
+\bibitem{BLM} A.~Biggs, L.~L.~Lin, J.~Maldacena, A melonic quantum mechanical model without disorder, JHEP 11 (2026) 021, arXiv:2601.08908.
+\bibitem{CCSY} C.-M.~Chang, Y.~Chen, B.~S.~Sia, Z.~Yang, Fortuity in SYK models, JHEP 08 (2025) 003, arXiv:2412.06902.
+\bibitem{Chen} Y.~Chen, Fortuity with a single matrix, arXiv:2511.00790.
+\bibitem{CV} J.~Chryssanthacopoulos, D.~Vegh, Fortuity and fragility in supersymmetric SYK, arXiv:2608.12160.
+\bibitem{FdV} H.~Freudenthal, H.~de~Vries, Linear Lie Groups, Academic Press, New York, 1969.
+\bibitem{FGMS} W.~Fu, D.~Gaiotto, J.~Maldacena, S.~Sachdev, Supersymmetric Sachdev--Ye--Kitaev models, Phys.\ Rev.\ D 95 (2017) 026009, arXiv:1610.08917.
+\bibitem{HITZ} M.~Heydeman, L.~V.~Iliesiu, G.~J.~Turiaci, W.~Zhao, The statistical mechanics of near-BPS black holes, J.\ Phys.\ A 55 (2022) 014004, arXiv:2011.01953.
+\bibitem{KW} T.~Kanazawa, T.~Wettig, Complete random matrix classification of SYK models with $\mathcal N=0$, $1$ and $2$ supersymmetry, JHEP 09 (2017) 050, arXiv:1706.03044.
+\bibitem{K61} B.~Kostant, Lie algebra cohomology and the generalized Borel--Weil theorem, Ann.\ of Math.\ 74 (1961) 329--387.
+\bibitem{K65} B.~Kostant, Eigenvalues of a Laplacian and commutative Lie subalgebras, Topology 3 (1965), suppl.\ 2, 147--159.
+\bibitem{LN} S.~Lundqvist, L.~Nicklasson, On generic principal ideals in the exterior algebra, J.\ Pure Appl.\ Algebra 223 (2019) 2615--2634, arXiv:1803.03563.
+\bibitem{MS} J.~Maldacena, D.~Stanford, Remarks on the Sachdev--Ye--Kitaev model, Phys.\ Rev.\ D 94 (2016) 106002, arXiv:1604.07818.
+\bibitem{MSn} G.~Moreno-Soc\'ias, J.~Snellman, Some conjectures about the Hilbert series of generic ideals in the exterior algebra, Homology Homotopy Appl.\ 4 (2002) 409--426, arXiv:math/0007089.
+\bibitem{Ro} H.~Robbins, A remark on Stirling's formula, Amer.\ Math.\ Monthly 62 (1955) 26--29.
+\bibitem{SW} D.~Stanford, E.~Witten, Fermionic localization of the Schwarzian theory, JHEP 10 (2017) 008, arXiv:1703.04612.
+\bibitem{Ti} M.~Tierz, BPS spectra of $\operatorname{Tr}[\Psi^p]$ matrix models for odd $p$, arXiv:2604.27164.
+\bibitem{Tr} J.~Troost, Lie algebra fermions, J.\ Phys.\ A 53 (2020) 425401, arXiv:2004.01055.
+\bibitem{VE} E.~B.~Vinberg, A.~G.~Elashvili, A classification of the three-vectors of nine-dimensional space, Trudy Sem.\ Vektor.\ Tenzor.\ Anal.\ 18 (1978) 197--233 (in Russian).
+\end{thebibliography}
+\end{document}
