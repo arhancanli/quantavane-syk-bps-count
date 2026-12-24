@@ -1,13 +1,15 @@
 # Cubic supercharges from Lie algebras and the number of BPS ground states of the N = 2 SYK model: another proof of the leading order
 
-**Arhan Canli** (Quantavane). Preprint, version 2.0, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 2.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
-**Earlier work.** The main question of this paper is answered, in a stronger form, by Masahiro Hoshino, *Counting BPS states in the SUSY SYK model with a cubic supercharge*, [hexagon:2612.06618](https://hexagonmath.org/2612.06618v1), version 1 of 23 December 2026. He proves for generic cubic couplings:
-- If N is not 1 modulo 4, the number of zero-energy (BPS) states is exactly the lower bound from the Witten indices. According to his record page this theorem is formally verified in Lean 4.
+**Earlier work.** The main question of this paper is answered, in a stronger form, by Masahiro Hoshino, *Counting BPS states in the SUSY SYK model with a cubic supercharge*, [hexagon:2612.06618](https://hexagonmath.org/2612.06618v1), version 1 of 23 December 2026. Hoshino proves for generic cubic couplings:
+- If N is not 1 modulo 4, the number of zero-energy (BPS) states is exactly the lower bound from the Witten indices. According to the record page of that paper, this theorem is formally verified in Lean 4.
 - If N is 1 modulo 4 and N ≥ 5, there are additional states. They are a fraction of all zero-energy states that tends to zero.
 - For every N the zero-energy states occur only at fermion numbers within 3/2 of N/2.
 
-These results contain, in a sharper form, everything that is proved here for generic couplings. The metadata of his record page give 23 December 2026, 15:39 UTC, as the time of publication; version 1.0 of this paper was released on the same day at 16:20 UTC. So his paper was public first. We found this work on 23 December 2026, after version 1.1 was public.
+These results contain, in a sharper form, everything that is proved here for generic couplings. The metadata of the record page give 23 December 2026, 15:39 UTC, as the time of publication; version 1.0 of this paper was released on the same day at 16:20 UTC. So Hoshino's paper was public first. We found this work on 23 December 2026, after version 1.1 was public.
+
+**Version 2.1** (24 December 2026): wording only; no statement, proof, number or program is changed.
 
 **Version 2.0** gives this credit. The title, the abstract, the introduction and the headings of the theorems are changed. The theorems and proofs of versions 1.0 and 1.1 are unchanged. The old title was "The number of BPS ground states of the N = 2 SYK model for generic cubic couplings, to leading exponential order".
 
@@ -33,7 +35,7 @@ The number of zero-energy states at a generic coupling is the smallest possible 
 The paper also has a second proof of the upper bound for the rate, with other tools. It uses the supercharge tr XYZ of three matrices of fermions, a theorem of Kostant on Lie algebra cohomology, and an inequality for a discrete logarithmic energy.
 
 ## What is not proved here
-- The exact generic number for all N. The bounds here differ by a factor of up to exp(0.102 √N + ...). Hoshino proves the exact number if N is not 1 modulo 4; for N = 1 modulo 4 and N ≥ 33 he leaves one number per N undetermined.
+- The exact generic number for all N. The bounds here differ by a factor of up to exp(0.102 √N + ...). Hoshino proves the exact number if N is not 1 modulo 4; for N = 1 modulo 4 and N ≥ 33 one number per N is left undetermined there.
 - The sharp window |k - N/2| ≤ 3/2 for the fermion number k, for all N. It is proved by Hoshino.
 - A gap above the ground states, or anything else about states of positive energy.
 - The entropy with N to infinity first and the temperature to zero afterwards. Here the result gives only the lower bound ½ log 3.
